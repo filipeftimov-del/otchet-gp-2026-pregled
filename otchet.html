@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчет 2026 · Општина Ѓорче Петров (урнек)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0081a6; --teal-d:#005f7c; --navy:#16264f; --red:#e2231a; --yellow:#ffd200;
+  --ink:#152033; --mute:#5b6779; --paper:#f6f4ef; --card:#fff; --line:#e4e0d6;
+  --c-infra:#e2231a; --c-edu:#1f6fb2; --c-soc:#00a0b0; --c-green:#2e9e48; --c-sport:#7a3fb0; --c-cult:#f39200; --c-gov:#16264f;
+  --r:22px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Montserrat,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,p{margin:0}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.num{font-variant-numeric:tabular-nums}
+
+/* progress + nav */
+#bar{position:fixed;inset:0 auto auto 0;height:4px;width:0;background:linear-gradient(90deg,var(--red),var(--yellow));z-index:60}
+.nav{position:fixed;top:14px;left:50%;translate:-50% -90px;z-index:50;display:flex;gap:4px;align-items:center;padding:6px 8px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px rgba(21,32,51,.12);transition:translate .5s var(--ease);max-width:94vw;overflow-x:auto;scrollbar-width:none}
+.nav.on{translate:-50% 0}
+.nav img{height:30px;margin:0 6px 0 4px}
+.nav a{flex:none;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:999px;transition:.25s}
+.nav a:hover{color:var(--ink)}
+.nav a.act{background:var(--c,var(--teal));color:#fff}
+.draft{position:fixed;right:14px;bottom:14px;z-index:55;font-size:11px;font-weight:800;letter-spacing:.12em;background:var(--yellow);color:var(--navy);padding:7px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;color:#fff;background:var(--teal-d);overflow:hidden;isolation:isolate}
+.hero .slides{position:absolute;inset:0;z-index:-3}
+.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:kb 28s linear infinite}
+.hero .slides img:nth-child(2){animation-delay:7s}.hero .slides img:nth-child(3){animation-delay:14s}.hero .slides img:nth-child(4){animation-delay:21s}
+@keyframes kb{0%{opacity:0;scale:1.02}4%{opacity:1}25%{opacity:1}30%{opacity:0;scale:1.14}100%{opacity:0}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(100deg,rgba(0,95,124,.96) 0%,rgba(0,129,166,.88) 42%,rgba(0,129,166,.45) 100%)}
+.rays{position:absolute;right:-22vmin;top:50%;width:120vmin;height:120vmin;translate:0 -50%;z-index:-1;opacity:.1;animation:spin 140s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center;padding:110px 0 90px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--yellow);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.7;opacity:.4}}
+.hero h1{font-size:clamp(34px,5.9vw,84px);font-weight:900;line-height:.95;letter-spacing:-.02em;margin:22px 0 18px;text-transform:uppercase}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 b{display:block;translate:0 110%;animation:rise .9s var(--ease) forwards}
+.hero h1 span:nth-child(2) b{animation-delay:.12s}.hero h1 span:nth-child(3) b{animation-delay:.24s;color:var(--yellow)}
+@keyframes rise{to{translate:0 0}}
+.hero .sub{font-size:clamp(16px,1.6vw,21px);font-weight:500;max-width:36ch;opacity:.95}
+.hero .meta{display:flex;align-items:center;gap:16px;margin-top:34px}
+.hero .meta img{height:84px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.3))}
+.hero .meta div{font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.25}
+.hero .meta small{display:block;font-weight:500;letter-spacing:.04em;opacity:.85;text-transform:none}
+.yr{font-size:clamp(80px,9.4vw,138px);font-weight:900;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.75);text-align:right;position:relative}
+.yr em{position:absolute;inset:0;font-style:normal;color:var(--yellow);-webkit-text-stroke:0;clip-path:inset(100% 0 0 0);animation:fill 2.2s .6s var(--ease) forwards}
+@keyframes fill{to{clip-path:inset(0 0 0 0)}}
+.yr small{display:block;font-size:12px;letter-spacing:.12em;font-weight:700;color:#fff;-webkit-text-stroke:0;margin-top:18px;text-transform:uppercase}
+.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;opacity:.85;display:grid;justify-items:center;gap:8px}
+.cue::after{content:"";width:2px;height:34px;background:linear-gradient(#fff,transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{scale:1 0;transform-origin:top}50%{scale:1 1;transform-origin:top}51%{transform-origin:bottom}100%{scale:1 0;transform-origin:bottom}}
+
+/* marquee */
+.marq{background:var(--navy);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.marq div{display:inline-block;animation:mq 46s linear infinite}
+.marq span{margin:0 18px}.marq span::after{content:"✦";color:var(--yellow);margin-left:36px}
+@keyframes mq{to{translate:-50% 0}}
+
+/* reveal */
+.rv{opacity:0;translate:0 34px;transition:opacity .8s var(--ease),translate .8s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.rv.in{opacity:1;translate:0 0}
+
+section{padding:96px 0;position:relative}
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--c,var(--teal));padding:8px 16px;border-radius:0 0 14px 14px;margin-bottom:22px}
+.tab{position:absolute;top:0;left:0;right:0;height:10px;background:var(--c)}
+.tab+.wrap .eyebrow{margin-top:-96px;translate:0 10px}
+h2{font-size:clamp(30px,4.2vw,54px);font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2 u{text-decoration:none;color:var(--c,var(--red))}
+.lead{font-size:clamp(16px,1.35vw,19px);color:var(--mute);max-width:62ch;margin-top:16px;font-weight:500}
+
+/* letter */
+.letter{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.portrait{position:relative}
+.portrait img{border-radius:var(--r);border:6px solid #fff;box-shadow:0 30px 60px rgba(21,32,51,.2);aspect-ratio:4/4.6;object-fit:cover;width:100%}
+.portrait::before{content:"";position:absolute;inset:26px -22px -22px 26px;border-radius:var(--r);background:var(--red);z-index:-1}
+.portrait::after{content:"";position:absolute;left:-18px;top:-18px;width:96px;height:96px;border-radius:50%;background:var(--yellow);z-index:-1}
+.letter blockquote{margin:22px 0 0;font-size:17px;font-weight:500;color:#2a3548}
+.letter blockquote p+p{margin-top:14px}
+.sign{margin-top:26px;font-weight:800}.sign small{display:block;font-weight:600;color:var(--mute)}
+.note{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;color:#8a6d00;background:#fff4bf;padding:4px 10px;border-radius:8px}
+
+/* numbers */
+.nums{background:var(--navy);color:#fff;overflow:hidden}
+.nums h2 u{color:var(--yellow)}.nums .lead{color:#c3cbe0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:26px 22px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--yellow);scale:0 1;transform-origin:left;transition:scale 1.4s .3s var(--ease)}
+.stat.in::after{scale:1 1}
+.stat b{display:block;font-size:clamp(34px,4vw,56px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.stat b small{display:block;font-size:.36em;font-weight:800;margin-top:8px;color:var(--yellow);letter-spacing:0}
+.stat>span{display:block;margin-top:12px;font-size:14px;font-weight:600;color:#d5dbec}
+.chart{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.bars{display:grid;gap:16px}
+.bar{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;font-weight:700;font-size:14px}
+.bar i{display:block;height:38px;border-radius:10px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.bar i::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--bc,#6f84b8);border-radius:10px;scale:0 1;transform-origin:left;transition:scale 1.6s var(--ease)}
+.bar.in i::before{scale:1 1}
+.bar i em{position:absolute;left:12px;top:50%;translate:0 -50%;font-style:normal;font-weight:900;font-size:15px}
+.chart aside{font-size:15px;color:#d5dbec}
+.chart aside strong{display:block;font-size:clamp(22px,2.4vw,32px);color:#fff;font-weight:900;line-height:1.15;margin-bottom:10px}
+.chart aside strong span{color:var(--yellow)}
+
+/* project sections */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:end;margin-bottom:38px}
+.feature{display:grid;grid-template-columns:1.15fr .85fr;gap:0;background:var(--card);border-radius:calc(var(--r) + 6px);overflow:hidden;box-shadow:0 20px 50px rgba(21,32,51,.1);margin-bottom:22px}
+.feature.flip{grid-template-columns:.85fr 1.15fr}.feature.flip .ph{order:2}
+.ph{position:relative;overflow:hidden;min-height:340px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.12;transition:scale 1.6s var(--ease)}
+.in .ph img,.card.in .ph img{scale:1}
+.feature:hover .ph img,.card:hover .ph img{scale:1.06}
+.tag{position:absolute;left:16px;top:16px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--c);padding:6px 12px;border-radius:999px}
+.tag.go{background:#fff;color:var(--ink)}.tag.go::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f5a300;margin-right:7px;animation:pulse 1.8s infinite}
+.fx{padding:36px 38px;display:flex;flex-direction:column;justify-content:center}
+.fx h3{font-size:clamp(22px,2.3vw,30px);font-weight:900;line-height:1.12;color:var(--c)}
+.fx p{margin-top:12px;color:#3a4558;font-weight:500}
+.kv{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.kv div b{display:block;font-size:26px;font-weight:900;line-height:1;color:var(--ink)}
+.kv div span{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(21,32,51,.07);display:flex;flex-direction:column;border-bottom:4px solid var(--c);transition:translate .35s var(--ease),box-shadow .35s,opacity .8s var(--ease)}
+.card.in:hover{translate:0 -6px;box-shadow:0 22px 44px rgba(21,32,51,.14)}
+.card .ph{min-height:0;aspect-ratio:16/10.5}
+.card .tx{padding:20px 22px 22px}
+.card h4{font-size:17px;font-weight:800;line-height:1.25}
+.card p{font-size:14px;color:#4a5568;margin-top:8px;font-weight:500}
+.card .big{font-size:13px;font-weight:800;color:var(--c);margin-top:12px;letter-spacing:.02em}
+
+/* measures */
+.measures{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:6px 0 30px}
+.ms{background:var(--card);border-radius:var(--r);padding:26px;border:1px solid var(--line);position:relative;overflow:hidden}
+.ms::before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,transparent);transition:scale .6s var(--ease)}
+.ms:hover::before{scale:1.5}
+.ms b{display:block;font-size:40px;font-weight:900;line-height:1;color:var(--c);letter-spacing:-.02em}
+.ms b small{font-size:14px;font-weight:800;color:var(--mute);margin-left:6px}
+.ms h4{font-size:16px;font-weight:800;margin-top:12px}
+.ms p{font-size:13.5px;color:#4a5568;margin-top:6px;font-weight:500}
+.new{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;background:var(--yellow);color:var(--navy);padding:3px 8px;border-radius:6px;margin-bottom:12px}
+
+/* city strip */
+.strip{margin-top:26px;background:var(--navy);color:#fff;border-radius:var(--r);padding:28px 32px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.strip h4{font-size:19px;font-weight:900;max-width:16ch;line-height:1.15}
+.strip ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.strip li{font-size:13px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:999px}
+
+/* tracker */
+.track{background:#fff}
+.rings{display:grid;grid-template-columns:auto 1fr;gap:54px;align-items:center;margin-top:40px}
+.ring{position:relative;width:260px;height:260px}
+.ring svg{rotate:-90deg;width:100%;height:100%}
+.ring circle{fill:none;stroke-width:22;stroke-linecap:butt}
+.ring .bg{stroke:#ecebe5}
+.ring .a,.ring .b{stroke-dasharray:var(--len) 1000;stroke-dashoffset:var(--off);transition:stroke-dasharray 1.8s var(--ease)}
+.ring:not(.in) .a,.ring:not(.in) .b{stroke-dasharray:0 1000}
+.ring .a{stroke:var(--c-green)}.ring .b{stroke:#f5a300}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring div b{font-size:58px;font-weight:900;line-height:1}
+.ring div span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);max-width:14ch;margin:6px auto 0}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:18px;font-size:13px;font-weight:700}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
+.pl div{display:flex;gap:10px;align-items:baseline;font-size:14px;font-weight:600;padding:9px 0;border-bottom:1px dashed var(--line)}
+.pl div::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--s);translate:0 -1px}
+.pl small{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+
+/* timeline */
+.tl{background:linear-gradient(180deg,var(--paper),#ebe7dc)}
+.rail{display:flex;gap:18px;overflow-x:auto;padding:36px max(4vw,calc((100vw - 1180px)/2)) 26px;scroll-snap-type:x mandatory;scrollbar-width:thin;cursor:grab}
+.mo{flex:none;width:292px;scroll-snap-align:start;background:#fff;border-radius:var(--r);padding:24px;position:relative;border-top:5px solid var(--teal);box-shadow:0 10px 26px rgba(21,32,51,.07)}
+.mo:nth-child(3n+2){border-color:var(--red)}.mo:nth-child(3n){border-color:var(--yellow)}
+.mo h4{font-size:26px;font-weight:900;letter-spacing:-.01em}
+.mo h4 small{font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.1em;margin-left:8px}
+.mo ul{margin:14px 0 0;padding:0;list-style:none}
+.mo li{font-size:13.5px;font-weight:600;color:#364154;padding:8px 0 8px 18px;border-top:1px solid var(--line);position:relative}
+.mo li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+
+/* gallery */
+.gal{columns:4;column-gap:14px;margin-top:38px}
+.gal figure{margin:0 0 14px;border-radius:16px;overflow:hidden;break-inside:avoid;position:relative}
+.gal img{width:100%;transition:scale .8s var(--ease)}
+.gal figure:hover img{scale:1.07}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:26px 14px 12px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;translate:0 8px;transition:.35s}
+.gal figure:hover figcaption{opacity:1;translate:0 0}
+
+/* closing */
+.end{background:var(--teal);color:#fff;text-align:center;overflow:hidden;isolation:isolate}
+.end .rays{left:50%;right:auto;translate:-50% -50%;opacity:.12}
+.end h2{font-size:clamp(40px,7vw,96px);text-transform:uppercase}
+.end h2 u{color:var(--yellow)}
+.end p{max-width:56ch;margin:22px auto 0;font-size:18px;font-weight:500}
+.next{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
+.next span{font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.45);padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.1)}
+footer{background:var(--navy);color:#b9c2da;font-size:13px;padding:28px 0}
+footer .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer img{height:44px}
+
+@media (max-width:980px){
+  .hero .wrap,.letter,.chart,.split,.feature,.feature.flip,.rings,.strip{grid-template-columns:1fr}
+  .feature.flip .ph{order:0}.yr{text-align:left}
+  .grid4{grid-template-columns:repeat(2,1fr)}.cards,.cards.c4,.measures{grid-template-columns:repeat(2,1fr)}
+  .gal{columns:2}.pl{grid-template-columns:1fr}.ring{margin:auto}
+  section{padding:72px 0}.tab+.wrap .eyebrow{margin-top:-72px}
+}
+@media (max-width:600px){.cards,.cards.c4,.measures,.grid4{grid-template-columns:1fr}.fx{padding:26px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:0 0}.hero h1 b{translate:0 0}.yr em{clip-path:none}.hero .slides img:first-child{opacity:1}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="draft">УРНЕК · НАЦРТ</div>
+
+<nav class="nav" id="nav">
+  <img src="img/grb.png" alt="Грб на Општина Ѓорче Петров">
+  <a href="#brojki" style="--c:var(--navy)">Бројки</a>
+  <a href="#infra" style="--c:var(--c-infra)">Инфраструктура</a>
+  <a href="#obrazovanie" style="--c:var(--c-edu)">Образование</a>
+  <a href="#semejstva" style="--c:var(--c-soc)">Семејства</a>
+  <a href="#zelena" style="--c:var(--c-green)">Зелена општина</a>
+  <a href="#sport" style="--c:var(--c-sport)">Спорт и млади</a>
+  <a href="#kultura" style="--c:var(--c-cult)">Култура</a>
+  <a href="#programa" style="--c:var(--teal)">Ветено–сработено</a>
+  <a href="#godina" style="--c:var(--teal)">Годината</a>
+</nav>
+
+<header class="hero">
+  <div class="slides">
+    <img src="img/p137_3.jpg" alt=""><img src="img/p190_0.jpg" alt=""><img src="img/p193_1.jpg" alt=""><img src="img/p149_1.jpg" alt="">
+  </div>
+  <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="#ffd200"><circle r="17"/><g id="r8"></g></g></svg>
+  <div class="wrap">
+    <div>
+      <span class="kicker"><i></i>Отчет пред граѓаните · прва година од мандатот 2025–2029</span>
+      <h1><span><b>Градиме.</b></span><span><b>Создаваме.</b></span><span><b>Остваруваме!</b></span></h1>
+      <p class="sub">Една година работа за Ѓорче Петров — улица по улица, училиште по училиште, населба по населба.</p>
+      <div class="meta">
+        <img src="img/grb.png" alt="Грб на Општина Ѓорче Петров">
+        <div>Општина Ѓорче Петров<small>Нашето место, нашата иднина</small></div>
+      </div>
+    </div>
+    <div class="yr" aria-label="2026">2026<em aria-hidden="true">2026</em><small>Годишен отчет на градоначалникот</small></div>
+  </div>
+  <div class="cue">Скролај</div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="pismo">
+  <div class="wrap letter">
+    <div class="portrait rv"><img src="img/gradonacalnik.jpg" alt="Александар Стојкоски, градоначалник на Општина Ѓорче Петров"></div>
+    <div class="rv" style="--i:2">
+      <span class="eyebrow" style="border-radius:14px">Збор на градоначалникот</span>
+      <h2>Почитувани сограѓани, <u>драги мои ѓорчепетровци,</u></h2>
+      <blockquote>
+        <p>Пред една година ми ја дадовте довербата за нов мандат. Ветив дека нема да застанеме — и не застанавме. Донесовме развоен буџет од речиси 1,45 милијарди денари, а уште во октомври го надминавме досегашниот годишен рекорд во капитални инвестиции.</p>
+        <p>Хром по три децении доби нова главна улица. Три училишта во ист месец добија доградби за настава во една смена. Се гради градинката во Дексион. На крововите на нашите училишта се поставува првата фотоволтаична централа од ваков вид во Македонија — без денар од општинскиот буџет.</p>
+        <p>Воведовме мерки што семејствата ги чувствуваат веднаш: поддршка за секое новороденче, за секое прваче, за полуматурантите, за младите возачи и за учениците со попреченост.</p>
+        <p>Ова е отчет за сработеното — и обврска за она што следува. Заедно почнавме, заедно продолжуваме.</p>
+      </blockquote>
+      <div class="sign">Александар Стојкоски<small>Градоначалник на Општина Ѓорче Петров</small></div>
+      <span class="note">Нацрт-текст за уредување</span>
+    </div>
+  </div>
+</section>
+
+<section id="brojki" class="nums">
+  <div class="wrap">
+    <span class="eyebrow" style="--c:var(--red);border-radius:14px">Годината во бројки</span>
+    <h2 class="rv">Парите на граѓаните <u>се враќаат кај граѓаните</u></h2>
+    <p class="lead rv">Историски најголем инвестициски циклус: речиси 60% од буџетот за 2026 година е наменет за капитални проекти.</p>
+    <div class="grid4" id="stats"></div>
+    <div class="chart">
+      <div class="bars" id="bars"></div>
+      <aside class="rv"><strong>За 10 месеци — повеќе од <span>цела 2025</span> и 2,4 пати повеќе од цела 2024 година.</strong>Реализирани капитални инвестиции, во милиони денари. До крајот на октомври 2026 се реализирани 193.178.784 денари — раст од 11,7% во однос на целата претходна година.</aside>
+    </div>
+  </div>
+</section>
+
+<section id="infra" style="--c:var(--c-infra)">
+  <div class="tab"></div>
+  <div class="wrap">
+    <span class="eyebrow">Инфраструктура и мобилност</span>
+    <div class="split">
+      <h2 class="rv">Нема заборавени улици. <u>Нема заборавени населби.</u></h2>
+      <p class="lead rv" style="--i:1">Нов асфалт, канализација таму каде што ја немало со децении, осветлување и побезбеден сообраќај — во Хром, Волково, Ново Село, Кисела Јабука, Кучково, Никиштани и Орман.</p>
+    </div>
+    <article class="feature rv">
+      <div class="ph"><span class="tag">Завршено</span><img src="img/p137_3.jpg" alt="Асфалтирање на улица Воин Драшкоци во Хром"></div>
+      <div class="fx">
+        <h3>Хром ја доби најубавата улица во Ѓорче — „Воин Драшкоци“</h3>
+        <p>По повеќе од 30 години, главната улица во Хром е целосно реконструирана: нов коловоз, нови тротоари и — за првпат — атмосферска канализација. Улицата е уредена како „Зона 30“ со успорувачи и обележани пешачки премини.</p>
+        <div class="kv">
+          <div><b class="num" data-to="7200">0</b><span>м² нов коловоз</span></div>
+          <div><b class="num" data-to="3100">0</b><span>м² пешачки патеки</span></div>
+          <div><b class="num" data-to="950">0</b><span>м атмосферска канализација</span></div>
+        </div>
+      </div>
+    </article>
+    <div class="cards" id="c-infra"></div>
+    <div class="strip rv">
+      <h4>Партнерски со Град Скопје</h4>
+      <ul><li>Целосна реконструкција на „Волковска“ (ул. 101) — над 1.000 м коловоз и нова автобуска постојка</li><li>Реконструкција на улица 60</li><li>Нова пешачка патека долж ул. „Ѓорче Петров“</li><li>Следуваат: „Шарпланинска“ и „Веле Марков“</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="obrazovanie" style="--c:var(--c-edu);background:#fff">
+  <div class="tab"></div>
+  <div class="wrap">
+    <span class="eyebrow">Образование и деца</span>
+    <div class="split">
+      <h2 class="rv">Три училишта со доградба <u>во еден месец</u></h2>
+      <p class="lead rv" style="--i:1">150 милиони денари капитални инвестиции во образованието: 22 нови училници за настава во една смена, нова градинка, нови компјутери и чисто греење.</p>
+    </div>
+    <article class="feature flip rv">
+      <div class="ph"><span class="tag go">Во изградба</span><img src="img/p001_0.jpg" alt="Доградба на ООУ Страшо Пинџур"></div>
+      <div class="fx">
+        <h3>22 нови училници во „Страшо Пинџур“, „Јоаким Крчоски“ и „Беровски“ – Хром</h3>
+        <p>Со поддршка од Владата и Министерството за образование и наука, три училишта добиваат нови крила — за наставата да се одвива во една смена.</p>
+        <div class="kv">
+          <div><b class="num" data-to="22">0</b><span>нови училници</span></div>
+          <div><b class="num" data-to="2088">0</b><span>м² нов простор</span></div>
+          <div><b class="num" data-to="78.6" data-dec="1">0</b><span>мил. ден. (две од трите)</span></div>
+        </div>
+      </div>
+    </article>
+    <div class="cards" id="c-edu"></div>
+  </div>
+</section>
+
+<section id="semejstva" style="--c:var(--c-soc)">
+  <div class="tab"></div>
+  <div class="wrap">
+    <span class="eyebrow">Поддршка за семејствата</span>
+    <div class="split">
+      <h2 class="rv">Мерки што се чувствуваат <u>во секој дом</u></h2>
+      <p class="lead rv" style="--i:1">Пет нови директни мерки во првата година — од првиот ден на животот до првата возачка дозвола и првиот сопствен дом.</p>
+    </div>
+    <div class="measures" id="measures"></div>
+    <div class="cards" id="c-soc"></div>
+  </div>
+</section>
+
+<section id="zelena" style="--c:var(--c-green);background:#fff">
+  <div class="tab"></div>
+  <div class="wrap">
+    <span class="eyebrow">Зелена, чиста и енергетски ефикасна општина</span>
+    <div class="split">
+      <h2 class="rv">Сонцето работи <u>за Ѓорче Петров</u></h2>
+      <p class="lead rv" style="--i:1">Прва општина во Македонија со фотоволтаична централа на јавни објекти преку јавно-приватно партнерство — и прва општина дел од енергетска заедница.</p>
+    </div>
+    <article class="feature rv">
+      <div class="ph"><span class="tag go">Во реализација</span><img src="img/p193_0.jpg" alt="Фотоволтаични панели на покрив на училиште"></div>
+      <div class="fx">
+        <h3>2,2 MW соларна енергија на крововите на седумте основни училишта</h3>
+        <p>Без финансиски товар за буџетот: општината добива 18% од приходите од произведената енергија — најмалку 6 милиони денари годишно за нови проекти.</p>
+        <div class="kv">
+          <div><b class="num" data-to="2.2" data-dec="1">0</b><span>MW капацитет</span></div>
+          <div><b class="num" data-to="7">0</b><span>училишта</span></div>
+          <div><b class="num" data-to="18">0</b><span>% од приходот за општината</span></div>
+        </div>
+      </div>
+    </article>
+    <div class="cards" id="c-green"></div>
+  </div>
+</section>
+
+<section id="sport" style="--c:var(--c-sport)">
+  <div class="tab"></div>
+  <div class="wrap">
+    <span class="eyebrow">Спорт и млади</span>
+    <div class="split">
+      <h2 class="rv">Спортска зона <u>во секоја населба</u></h2>
+      <p class="lead rv" style="--i:1">Нови фитнес и калистеника паркови, трибина, игралишта — и за првпат Локален младински совет.</p>
+    </div>
+    <div class="cards c4" id="c-sport"></div>
+  </div>
+</section>
+
+<section id="kultura" style="--c:var(--c-cult);background:#fff">
+  <div class="tab"></div>
+  <div class="wrap">
+    <span class="eyebrow">Култура и заедница</span>
+    <div class="split">
+      <h2 class="rv">Ѓорче живее <u>со култура</u></h2>
+      <p class="lead rv" style="--i:1">2.720.000 денари за проекти од културата во 2026: концерти, мјузикли, летно кино и фестивали под отворено небо — бесплатни за сите генерации.</p>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section id="programa" class="track" style="--c:var(--teal);background:var(--paper)">
+  <div class="tab"></div>
+  <div class="wrap">
+    <span class="eyebrow">Програма 2025–2029</span>
+    <h2 class="rv">Ветено. <u>Сработено.</u> Продолжуваме.</h2>
+    <p class="lead rv">141 проект од изборната програма — следени еден по еден. По првата година:</p>
+    <div class="rings">
+      <div class="ring rv" id="ring">
+        <svg viewBox="0 0 260 260"><circle class="bg" cx="130" cy="130" r="110"/><circle class="a" cx="130" cy="130" r="110"/><circle class="b" cx="130" cy="130" r="110"/></svg>
+        <div><b class="num" id="ringN" data-to="25">0</b><span>од 141 проект започнати или завршени</span></div>
+      </div>
+      <div>
+        <div class="legend"><span><i style="background:var(--c-green)"></i>Реализирано</span><span><i style="background:#f5a300"></i>Во тек</span><span><i style="background:#cfccc2"></i>Претстои (2027–2029)</span></div>
+        <div class="pl" id="pl"></div>
+        <span class="note">Нацрт-проценка според објавите — конечните статуси се внесуваат од табелата за следење</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="godina" class="tl" style="padding-bottom:70px">
+  <div class="wrap">
+    <span class="eyebrow" style="border-radius:14px">Годината низ месеци</span>
+    <h2 class="rv">Секој месец — <u>нов проект</u></h2>
+  </div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="end">
+  <svg class="rays" style="top:50%" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="#ffd200"><circle r="17"/><use href="#r8"/></g></svg>
+  <div class="wrap">
+    <h2 class="rv">Заедно почнавме. <u>Заедно продолжуваме.</u></h2>
+    <p class="rv">Следната година ја планираме со вас — приоритетите од буџетскиот форум за 2027 веќе се на маса.</p>
+    <div class="next rv">
+      <span>Отворање на градинката во Дексион</span><span>Завршување на трите училишни доградби</span><span>Парк Волково</span><span>„Шарпланинска“ и „Веле Марков“</span><span>Топлински пумпи во училиштата и градинките</span><span>Е-услуги за граѓаните</span>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><img src="img/grb.png" alt=""><span>Општина Ѓорче Петров · Отчет 2026 · урнек за усогласување</span><a href="Otchet-GP-2026-pechat-urnek.pdf" style="color:#ffd200;font-weight:800;text-decoration:none">Преземи ја брошурата (PDF) ↓</a><span>Нашето место, нашата иднина</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s), el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const fmt=(n,d=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+// sun rays (motif from the coat of arms)
+$('#r8').innerHTML=Array.from({length:8},(_,i)=>`<polygon points="-7,-24 7,-24 0,-98" transform="rotate(${i*45})"/>`).join('');
+
+// marquee
+const places=['Хром','Волково','Ново Село','Кисела Јабука','Дексион','Стопански Двор','Даме Груев','Мирче Ацев','Александрија','Кучково','Никиштани','Орман','Ѓорче Петров'];
+$('#mq').innerHTML=[...places,...places,...places,...places].map(p=>`<span>${p}</span>`).join('');
+
+// headline stats
+const stats=[
+ [1.45,2,'млрд. ден.','Буџет за 2026 — најголем досега'],
+ [546,0,'мил. ден.','за капитални инвестиции по првиот ребаланс'],
+ [193.2,1,'мил. ден.','реализирани капитални инвестиции за 10 месеци'],
+ [60,0,'%','од буџетот наменет за капитални проекти'],
+ [22,0,'училници','нови, во три училишни доградби'],
+ [2.2,1,'MW','соларна централа на училишните покриви'],
+ [90.8,1,'%','активна транспарентност — историски најдобра'],
+ [5,0,'мерки','нови директни поддршки за семејствата'],
+];
+stats.forEach((s,i)=>$('#stats').append(el(`<div class="stat rv" style="--i:${i%4}"><b><span class="num" data-to="${s[0]}" data-dec="${s[1]}">0</span><small>${s[2]}</small></b><span>${s[3]}</span></div>`)));
+
+const bars=[['2024',79.4,'#6f84b8'],['2025',172.9,'#8fa3d6'],['2026 · јан–окт',193.2,'#ffd200']];
+bars.forEach((b,i)=>$('#bars').append(el(`<div class="bar rv" style="--i:${i}"><span>${b[0]}</span><i style="--w:${b[1]/193.2*100}%;--bc:${b[2]}"><em style="color:${i==2?'#16264f':'#fff'}">${fmt(b[1],1)}</em></i></div>`)));
+
+// cards
+const card=(c,i)=>el(`<article class="card rv" style="--i:${i%3}"><div class="ph">${c.tag?`<span class="tag ${c.go?'go':''}">${c.tag}</span>`:''}<img loading="lazy" src="img/${c.img}.jpg" alt="${c.t}"></div><div class="tx"><h4>${c.t}</h4><p>${c.p}</p>${c.b?`<div class="big">${c.b}</div>`:''}</div></article>`);
+const fill=(id,arr)=>arr.forEach((c,i)=>$(id).append(card(c,i)));
+
+fill('#c-infra',[
+ {img:'p215_4',t:'Волково: улица по улица',p:'Асфалтирана ул. 33 со краците во најстарото јадро, завршени улиците 5 и 7 и краците на ул. 70 и 102, нови сервисни улици на „Волковска“.',b:'15,4 мил. ден. преку Министерството за транспорт'},
+ {img:'p220_1',t:'Канализација по 50 години',p:'Нова канализациона мрежа на улиците 37 и 31 во Волково и на „Алексо Демниевски 10“ — прво подземната инфраструктура, потоа нов асфалт.',b:'За првпат основна комунална инфраструктура'},
+ {img:'p163_2',t:'Нова врска Волково – Кисела Јабука',p:'Комплетно нова сообраќајна врска меѓу двете населби — крај на прашината и калта за жителите.',b:'800 метри нов локален пат'},
+ {img:'p399_3',t:'Ново Село: крај на калта',p:'Асфалтирани се главната улица и седум краци до и околу црквата „Св. Архангел Гаврил“.',b:'2 км нов асфалт'},
+ {img:'p288_0',t:'Кисела Јабука: улица 44',p:'Целосна реконструкција на улица 44 со краците — побезбедно движење и подобро секојдневие.',tag:'Во тек',go:1},
+ {img:'p429_4',t:'Светло и безбедност',p:'Нова линија на улично осветлување со ЛЕД светилки од последната станица на „22“ до обиколницата и на клучката Волково – Орман.',b:'Зона 30 во Хром · нови успорувачи'},
+]);
+fill('#c-edu',[
+ {img:'p190_3',t:'Нова детска градинка во Дексион',p:'Современ, енергетски ефикасен објект на две нивоа со целосно уреден двор.',b:'940 м² · повеќе од 120 деца',tag:'Во изградба',go:1},
+ {img:'p333_3',t:'98% помалку загадување од греењето',p:'ООУ „Димитар Поп Георгиев – Беровски“ е првото училиште со топлински пумпи наместо нафта, во партнерство со „ЕУ за чист воздух“ и УНОПС. Следуваат сите училишта.',b:'145.000 USD + 96.000 € од општината'},
+ {img:'p409_0',t:'Компјутер за секој ученик',p:'Нови информатички кабинети во „Мирче Ацев“ и „Страшо Пинџур“ — во текот на годината нова опрема добиваат сите училишта.'},
+ {img:'p167_3',t:'„Детелинка“ — нов лик по 40 години',p:'Три целосно реконструирани занимални со 200 м² нов под и нова електрична инсталација, плус нова енергетски ефикасна фасада.',b:'900 м² фасада · 1,6 мил. ден.'},
+ {img:'p413_2',t:'Достоинствени услови во ООУ „Ѓорче Петров“',p:'Целосно обновени ученички тоалети со пристап за лица со попреченост и ново греење во спортската сала.'},
+ {img:'p327_0',t:'Знаењето се наградува',p:'Парични награди за првенците на државни натпревари и нивните ментори. Сите наставници што ги исполнуваат условите добија решенија на неопределено.',b:'Прва општина со „Џуниор Ачивмент“ во основните училишта'},
+]);
+const ms=[
+ ['8.000','ден.','За секое новороденче','Зголемена поддршка за семејствата од првиот ден.'],
+ ['3.000','ден.','За секое прваче','Плус бесплатен анатомски ранец, прибор и ужинка за сите 410 првачиња.'],
+ ['5.000','ден.','За секој полуматурант','Исплатени на 372 полуматуранти — мерка воведена за првпат.'],
+ ['10.000','ден.','За првата возачка','Субвенција за полагање Б-категорија за млади од 18 до 25 години.'],
+ ['10.000','ден.','За ученици со попреченост','Годишна поддршка во текот на целото образование.'],
+ ['100','%','„Ѓорче Петров — твој дом“','Ослободување од општинските комуналии за прв семеен дом до 120 м² за млади парови и самохрани родители.'],
+];
+ms.forEach((m,i)=>$('#measures').append(el(`<div class="ms rv" style="--i:${i%3}"><span class="new">НОВА МЕРКА</span><b>${m[0]}<small>${m[1]}</small></b><h4>${m[2]}</h4><p>${m[3]}</p></div>`)));
+fill('#c-soc',[
+ {img:'p165_1',t:'410 ранчиња за 410 првачиња',p:'Секое прваче ја започна учебната година со бесплатен ранец, прибор и ужинка.'},
+ {img:'p297_4',t:'Дневен центар „Во мојот свет“',p:'Во Ѓорче Петров е отворен центар за дневен престој и индивидуален третман на деца и млади со попреченост.'},
+ {img:'p321_0',t:'Грижа за сите генерации',p:'Хуманитарни пакети за ранливите семејства, поддршка за пензионерите и 44 јубилејни награди за вработените во училиштата и градинките.',b:'2.455.210 ден. јубилејни награди'},
+]);
+fill('#c-green',[
+ {img:'p075_3',t:'Општинската зграда на сонце',p:'Нова фотоволтаична централа со батерии за складирање — со можност за надградба до целосна енергетска независност.',b:'80 kW · најмалку 70% заштеда за струја'},
+ {img:'p364_4',t:'Нова механизација на терен',p:'Мултифункционално возило со мулчер за побрзо косење и помалку зелен отпад. Исчистени 1.900 м канал во Стопански Двор.'},
+ {img:'p311_4',t:'Селекција на отпад и парк по мерка на граѓаните',p:'Пилот-проект со канти за ПЕТ амбалажа за 60 домаќинства. Новиот парк во Волково се креира заедно со жителите преку Interreg Euro-MED.',tag:'Пилот',go:1},
+]);
+fill('#c-sport',[
+ {img:'p183_2',t:'Три нови фитнес зони',p:'Калистеника паркови во „Беровски“, „Мирче Ацев“ и спортскиот центар „Бранители“.'},
+ {img:'p338_1',t:'Трибина и еко игралиште',p:'Нова трибина на теренот во „Страшо Пинџур“ и ново еко игралиште во „Беровски“.'},
+ {img:'p381_0',t:'Прв Локален младински совет',p:'Младите добија свое тело и директен мост до општината.'},
+ {img:'p086_1',t:'Општина на шампиони',p:'ЖРК Ѓорче Петров, државните првенци во футсал и ракомет, ГеГе Куп и 3x3 баскет.'},
+]);
+[['p149_1','Мјузикл „Убавицата и Ѕверот“ во паркот'],['p140_0','Летно кино Ѓорче 2026'],['p107_3','Music Talent Show за најмалите'],['p119_1','Мурал „Читај, мисли, создавај“ во Кучково'],['p102_0','Ден на Општина Ѓорче Петров'],['p086_3','Денови на ракометот'],['p273_0','Прва полуматурска парада'],['p067_0','Форум на градоначалници на ОН, Женева'],['p149_4','Studio Broadway Jr. на отворена сцена'],['p028_1','Буџетски форум за 2027'],['p101_0','Признанија за Денот на општината'],['p437_2','Текбол маси за младите']]
+ .forEach((g,i)=>$('#gal').append(el(`<figure class="rv" style="--i:${i%4}"><img loading="lazy" src="img/${g[0]}.jpg" alt="${g[1]}"><figcaption>${g[1]}</figcaption></figure>`)));
+
+// programme tracker
+const G='var(--c-green)',A='#f5a300';
+const done=['Реконструкција на ул. „Воин Драшкоци“ со атмосферска|Инфраструктура','8.000 денари за секое новороденче|Социјала','3.000 денари за секое прваче|Социјала','Субвенции за возачка дозвола Б-категорија|Млади','Поддршка за полуматурантите|Образование','Финансиска поддршка за ученици со попреченост|Социјала','Нова опрема за комуналниот пункт|Зелена','Хип-хоп фестивал|Култура','Театарски претстави и мјузикли на отворено|Култура','Награда „Ѓорче Петров“|Култура','Поддршка на културата во општината|Култура'];
+const prog=['Зелена енергија — одржлива иднина (2 MW)|Зелена','Детска градинка во Дексион|Образование','Доградба на ООУ „Беровски“ – Хром|Образование','Доградба на ООУ „Јоаким Крчовски“|Образование','Доградба на ООУ „Страшо Пинџур“|Образование','Еколошки системи за загревање на јавни објекти|Зелена','Нови кабинети по информатика|Образование','Парк Волково|Зелена','„Ѓорче — твој дом“|Економија','Електронски услуги за граѓаните|Дигитализација','Примарна селекција на отпад|Зелена','Реконструкција на локални улици|Инфраструктура','Мултифункционални игралишта и справи за вежбање|Спорт','Енергетски ефикасни фасади на јавните објекти|Зелена'];
+[...done.map(d=>[d,G]),...prog.map(d=>[d,A])].forEach(([d,c],i)=>{const [t,a]=d.split('|');$('#pl').append(el(`<div class="rv" style="--s:${c};--i:${i%6}">${t}<small>${a}</small></div>`))});
+const C=2*Math.PI*110, a=done.length/141*C, b=prog.length/141*C, ring=$('#ring');
+ring.querySelector('.a').style.cssText=`--len:${a};--off:0`;
+ring.querySelector('.b').style.cssText=`--len:${b};--off:${-a}`;
+$('#ringN').dataset.to=done.length+prog.length;
+
+// timeline
+const tl=[
+ ['Декември','2025',['Донесен Буџет 2026 — речиси 1,45 млрд. денари','Топловодна инфраструктура за Александрија','Нови патишта во Кучково и Никиштани']],
+ ['Јануари','2026',['8.000 денари за секое новороденче','Нов еколошки систем за греење во „Беровски“','Нови компјутери за „Страшо Пинџур“']],
+ ['Февруари','',['100 дена работа — 100 дена резултати','Меморандум со УНОПС за топлински пумпи','Ново осветлување кон обиколницата']],
+ ['Март','',['Договор за ЈПП — соларна централа на училиштата','Конституиран Локален младински совет','2 км нов асфалт во Ново Село','Субвенција за млади возачи']],
+ ['Април','',['Почна доградбата на ООУ „Страшо Пинџур“','Ново еко игралиште и нова трибина','Мулчер за зелените површини']],
+ ['Мај','',['Почна доградбата на ООУ „Јоаким Крчоски“','Отворен дневниот центар „Во мојот свет“','Вклучување во националните е-услуги']],
+ ['Јуни','',['Камен-темелник за доградбата во Хром','5.000 денари за 372 полуматуранти','Прва полуматурска парада','Асфалтирана ул. 33 во Волково']],
+ ['Јули','',['Реконструкција на „Воин Драшкоци“','Кризен штаб и расчистување по невремето','Почеток на реконструкцијата на „Волковска“']],
+ ['Август','',['Ребаланс: 546 мил. денари капитални инвестиции','Три нови фитнес зони','800 м нов пат Волково – Кисела Јабука','410 ранчиња за првачињата']],
+ ['Септември','',['Денови на Општина Ѓорче Петров 2026','Летно кино, Beat Station, ГеГе Куп','Соларна централа на општинската зграда','90,8% активна транспарентност']],
+ ['Октомври','',['Ѓорче Петров на Форумот на градоначалници на ОН','„Зона 30“ во Хром','Надминат годишниот рекорд во капитални инвестиции']],
+ ['Ноември','',['„Ѓорче Петров — твој дом“ за младите семејства','Буџетски форум за 2027','Нова фасада за „Детелинка“','Напредува доградбата на „Страшо Пинџур“']],
+];
+tl.forEach((m,i)=>$('#rail').append(el(`<div class="mo rv" style="--i:${i%4}"><h4>${m[0]}<small>${m[1]}</small></h4><ul>${m[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`)));
+
+// drag-scroll for the timeline
+{const r=$('#rail');let d=0,x=0,s=0;r.addEventListener('pointerdown',e=>{d=1;x=e.pageX;s=r.scrollLeft});addEventListener('pointerup',()=>d=0);r.addEventListener('pointermove',e=>{if(d)r.scrollLeft=s-(e.pageX-x)})}
+
+// reveal + counters
+const count=n=>{const to=+n.dataset.to,dec=+(n.dataset.dec||0),t0=performance.now(),D=1600;(function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);n.textContent=fmt(to*e,dec);if(p<1)requestAnimationFrame(f)})(t0)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('.num[data-to]').forEach(count);if(e.target.matches('.num[data-to]'))count(e.target);io.unobserve(e.target)}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+
+// progress bar + nav
+const nav=$('#nav'),links=[...nav.querySelectorAll('a')],secs=links.map(l=>$(l.getAttribute('href')));
+const onScroll=()=>{const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';nav.classList.toggle('on',h.scrollTop>innerHeight*.7);let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=i});links.forEach((l,i)=>l.classList.toggle('act',i===cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>
