@@ -81,7 +81,7 @@ h2 u{text-decoration:none;color:var(--c,var(--red))}
 
 .letter{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:start}
 .portrait{position:sticky;top:90px}
-.portrait img{border-radius:var(--r);border:6px solid #fff;box-shadow:0 30px 60px rgba(21,32,51,.2);aspect-ratio:4/4.6;object-fit:cover;width:100%}
+.portrait img{border-radius:var(--r);border:6px solid #fff;box-shadow:0 30px 60px rgba(21,32,51,.2);aspect-ratio:4/4.4;object-fit:cover;width:100%}
 .portrait::before{content:"";position:absolute;inset:26px -22px -22px 26px;border-radius:var(--r);background:var(--red);z-index:-1}
 .portrait::after{content:"";position:absolute;left:-18px;top:-18px;width:96px;height:96px;border-radius:50%;background:var(--yellow);z-index:-1}
 .letter blockquote{margin:22px 0 0;font-size:16.5px;font-weight:500;color:#2a3548}
@@ -192,6 +192,27 @@ details.ul[open] summary::after{content:"–"}
 .ulg p{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:600;padding:5px 0;border-bottom:1px dashed var(--line);color:#3a4558}
 .ulg p b{white-space:nowrap;font-variant-numeric:tabular-nums}
 
+.spot{background:#fff;border-radius:calc(var(--r) + 6px);overflow:hidden;box-shadow:0 24px 60px rgba(21,32,51,.14);border-top:8px solid var(--c)}
+.spot-a{display:grid;grid-template-columns:.9fr 1.1fr}
+.spot figure{margin:0;position:relative}.spot .ph{min-height:520px}
+.spot figcaption{position:absolute;inset:auto 0 0 0;padding:34px 18px 14px;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78));z-index:2}
+.spot-t{padding:40px 44px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 92% 14%,color-mix(in srgb,var(--c) 14%,#fff) 0 110px,#fff 111px)}
+.spot-t p{font-size:16.5px;font-weight:500;color:#2a3548;margin-top:14px}
+.jp{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--c);padding:7px 14px;border-radius:999px}
+.moto{margin-top:24px;font-size:clamp(20px,2.2vw,28px);font-weight:900;line-height:1.15;color:var(--c)}
+.spot-b{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:#16264f;color:#fff}
+.plan{padding:40px 44px}
+.plan h3{font-size:clamp(22px,2.3vw,30px);font-weight:900;line-height:1.12;color:#ffd200}
+.plan p{font-size:15px;font-weight:500;color:#d5dbec;margin-top:12px}
+.plan ol{margin:22px 0 0;padding:0;list-style:none;counter-reset:pr}
+.plan li{counter-increment:pr;display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:center;font-size:15.5px;font-weight:700;padding:11px 0;border-top:1px solid rgba(255,255,255,.18)}
+.plan li::before{content:counter(pr);width:42px;height:42px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:900;font-size:17px}
+.spot-b .ph{min-height:300px}
+.thx{padding:26px 34px 34px;font-size:14px;font-weight:500;color:#d5dbec;font-style:italic}
+.parovi{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.par{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(21,32,51,.07);border-bottom:4px solid var(--c)}
+.par-f{display:grid;grid-template-columns:1fr 1fr;gap:3px}.par-f .ph{min-height:0;aspect-ratio:4/3.4}
+.par .tx{padding:22px 24px 24px}.par h4{font-size:18px;font-weight:800;line-height:1.25;color:var(--c)}.par p{font-size:14px;color:#4a5568;margin-top:8px;font-weight:500}
 .tl{background:linear-gradient(180deg,var(--paper),#ebe7dc)}
 .rail{display:flex;gap:18px;overflow-x:auto;padding:36px max(4vw,calc((100vw - 1180px)/2)) 26px;scroll-snap-type:x mandatory;scrollbar-width:thin;cursor:grab}
 .mo{flex:none;width:292px;scroll-snap-align:start;background:#fff;border-radius:var(--r);padding:24px;border-top:5px solid var(--teal);box-shadow:0 10px 26px rgba(21,32,51,.07)}
@@ -215,7 +236,7 @@ footer img{height:44px}
 footer a{color:var(--yellow);font-weight:800;text-decoration:none}
 
 @media (max-width:980px){
-  .hero .wrap,.letter,.chart,.split,.feature,.fin2,.tbl{grid-template-columns:1fr}
+  .hero .wrap,.letter,.chart,.split,.feature,.fin2,.tbl,.spot-a,.spot-b,.parovi{grid-template-columns:1fr}.spot .ph{min-height:380px}.spot-t,.plan{padding:28px}
   .yr{text-align:left}.portrait{position:relative;top:0;max-width:420px}
   .grid3,.fin3,.brojki{grid-template-columns:repeat(2,1fr)}.cards,.measures,.uste{grid-template-columns:repeat(2,1fr)}
   .gal{columns:2}.ulg{columns:2}
@@ -248,7 +269,7 @@ footer a{color:var(--yellow);font-weight:800;text-decoration:none}
 
 <section id="pismo">
   <div class="wrap letter">
-    <div class="portrait rv"><img src="img/gradonacalnik.jpg" alt="Александар Стојкоски, градоначалник на Општина Ѓорче Петров"></div>
+    <div class="portrait rv"><img style="object-position:45% 22%" src="img/gradonacalnik.jpg" alt="Александар Стојкоски, градоначалник на Општина Ѓорче Петров"></div>
     <div class="rv" style="--i:2">
       <span class="eyebrow" style="border-radius:14px">Воведно обраќање</span>
       <h2 id="pozdrav"></h2>
@@ -274,16 +295,17 @@ footer a{color:var(--yellow);font-weight:800;text-decoration:none}
 
 <script src="sodrzina.js"></script>
 <script src="ulici.js"></script>
+<script src="fokus.js"></script>
 <script>
 const O=window.OTCHET, $=s=>document.querySelector(s);
 const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 const mk=(n,d=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
-const F=n=>`foto/${n}.jpg`;
+const F=n=>`foto/${n}.jpg`, P=n=>{const f=(window.FOKUS||{})[n]||[50,40];return `object-position:${f[0]}% ${f[1]}%`};
 
 $('#r8').innerHTML=Array.from({length:8},(_,i)=>`<polygon points="-7,-24 7,-24 0,-98" transform="rotate(${i*45})"/>`).join('');
 $('#ver').textContent='РАБОТНА ВЕРЗИЈА · '+O.verzija.split('·')[0].trim().toUpperCase();
 $('#fver').textContent='Општина Ѓорче Петров · Отчет 2026 · '+O.verzija;
-$('#slides').innerHTML=O.heroFoto.map(f=>`<img src="${F(f)}" alt="">`).join('');
+$('#slides').innerHTML=O.heroFoto.map(f=>`<img src="${F(f)}" style="${P(f)}" alt="">`).join('');
 $('#slogan').innerHTML=O.slogan.map(s=>`<span><b>${s}</b></span>`).join('');
 $('#sub').textContent=O.podnaslov;
 $('#mq').innerHTML=[...O.naselbi,...O.naselbi,...O.naselbi,...O.naselbi].map(p=>`<span>${p}</span>`).join('');
@@ -316,16 +338,18 @@ $('#fin').innerHTML=`
  <p class="izvor">${f.izvor}</p>`;}
 
 /* ---- области ---- */
-const card=(c,i,extra='')=>`<article class="card rv ${extra}" style="--i:${i%3}"><div class="ph">${c.tag?`<span class="tag ${c.go?'go':''}">${c.tag}</span>`:''}<img loading="lazy" src="${F(c.img)}" alt="${c.t.replace(/"/g,'')}"></div><div class="tx"><h4>${c.t}</h4><p>${c.p}</p>${c.b?`<div class="big">${c.b}</div>`:''}</div></article>`;
+const card=(c,i,extra='')=>`<article class="card rv ${extra}" style="--i:${i%3}"><div class="ph">${c.tag?`<span class="tag ${c.go?'go':''}">${c.tag}</span>`:''}<img loading="lazy" src="${F(c.img)}" style="${P(c.img)}" alt="${c.t.replace(/"/g,'')}"></div><div class="tx"><h4>${c.t}</h4><p>${c.p}</p>${c.b?`<div class="big">${c.b}</div>`:''}</div></article>`;
 O.sekcii.forEach((s,si)=>{
   let h=`<section id="${s.id}" class="${si%2?'':'alt'}" style="--c:${s.c}"><div class="tab"></div><div class="wrap">
    <span class="eyebrow">${s.eyebrow}</span>
    <div class="split"><h2 class="rv">${s.h} <u>${s.hu}</u></h2><p class="lead rv" style="--i:1">${s.lead}</p></div>`;
-  if(s.feature){const f=s.feature;h+=`<article class="feature rv"><div class="ph"><span class="tag ${f.go?'go':''}">${f.tag}</span><img src="${F(f.img)}" alt=""></div><div class="fx"><h3>${f.h}</h3><p>${f.p}</p><div class="kv">${f.kv.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div></div></article>`}
-  if(s.tabela){const t=s.tabela;h+=`<div class="tbl rv"><div class="box"><table><tr>${t.glava.map(g=>`<th>${g}</th>`).join('')}</tr>${t.redovi.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><div class="two">${t.foto.map(f=>`<div class="ph"><img loading="lazy" src="${F(f)}" alt=""></div>`).join('')}</div></div>`}
+  if(s.feature){const f=s.feature;h+=`<article class="feature rv"><div class="ph"><span class="tag ${f.go?'go':''}">${f.tag}</span><img src="${F(f.img)}" style="${P(f.img)}" alt=""></div><div class="fx"><h3>${f.h}</h3><p>${f.p}</p>${f.kv?`<div class="kv">${f.kv.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>`:''}</div></article>`}
+  if(s.spot){const j=s.spot;h+=`<div class="spot rv"><div class="spot-a"><figure class="ph"><img src="${F(j.img)}" style="${P(j.img)}" alt=""><figcaption>${j.cap}</figcaption></figure><div class="spot-t"><span class="jp">日本 · JICA</span>${j.pasusi.map(p=>`<p>${p}</p>`).join('')}<div class="moto">${j.moto}</div></div></div><div class="spot-b"><div class="plan"><h3>${j.planNaslov}</h3>${j.plan.map(p=>`<p>${p}</p>`).join('')}<ol>${j.prioriteti.map(p=>`<li>${p}</li>`).join('')}</ol></div><div><figure class="ph"><img loading="lazy" src="${F(j.img2)}" style="${P(j.img2)}" alt=""><figcaption>${j.cap2}</figcaption></figure><p class="thx">${j.blagodarnost}</p></div></div></div>`}
+  if(s.parovi)h+=`<div class="parovi">${s.parovi.map((p,i)=>`<article class="par rv" style="--i:${i%2}"><div class="par-f">${p.imgs.map(f=>`<div class="ph"><img loading="lazy" src="${F(f)}" style="${P(f)}" alt=""></div>`).join('')}</div><div class="tx"><h4>${p.t}</h4><p>${p.p}</p></div></article>`).join('')}</div>`;
+  if(s.tabela){const t=s.tabela;h+=`<div class="tbl rv"><div class="box"><table><tr>${t.glava.map(g=>`<th>${g}</th>`).join('')}</tr>${t.redovi.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><div class="two">${t.foto.map(f=>`<div class="ph"><img loading="lazy" src="${F(f)}" style="${P(f)}" alt=""></div>`).join('')}</div></div>`}
   if(s.brojki)h+=`<div class="brojki">${s.brojki.map((b,i)=>`<div class="bj rv" style="--i:${i}"><b>${b[0]}<small>${b[1]}</small></b><span>${b[2]}</span></div>`).join('')}</div>`;
   if(s.merki)h+=`<div class="measures">${s.merki.map((m,i)=>`<div class="ms rv" style="--i:${i%3}"><b>${m[0]}<small>${m[1]}</small></b><h4>${m[2]}</h4><p>${m[3]}</p></div>`).join('')}</div>`;
-  if(s.galerija)h+=`<div class="gal">${s.galerija.map((g,i)=>`<figure class="rv" style="--i:${i%3}"><img loading="lazy" src="${F(g[0])}" alt="${g[1].replace(/"/g,'')}"><figcaption>${g[1]}</figcaption></figure>`).join('')}</div>`;
+  if(s.galerija)h+=`<div class="gal">${s.galerija.map((g,i)=>`<figure class="rv" style="--i:${i%3}"><img loading="lazy" src="${F(g[0])}" style="${P(g[0])}" alt="${g[1].replace(/"/g,'')}"><figcaption>${g[1]}</figcaption></figure>`).join('')}</div>`;
   if(s.karti){const N=9;h+=`<div class="cards" id="k-${s.id}">${s.karti.map((c,i)=>card(c,i,i>=N?'more':'')).join('')}</div>`;if(s.karti.length>N)h+=`<button class="btn-more" data-k="k-${s.id}">Прикажи ги сите ${s.karti.length} проекти</button>`}
   if(s.uste)h+=`<div class="uste">${s.uste.map((u,i)=>`<div class="us rv" style="--i:${i%2}"><h4>${u[0]}</h4><p>${u[1]}</p></div>`).join('')}</div>`;
   if(s.ulici){const tot=window.ULICI.reduce((a,g)=>a+g.vkupno,0);h+=`<details class="ul rv"><summary><span>Преглед на изведени улици и краци — вкупно ${mk(tot/1000,1)} км</span></summary><div class="ulg">${window.ULICI.map(g=>`<div><h5>${g.mesto}${g.vkupno?' · '+mk(g.vkupno,0)+' м':''}</h5>${g.redovi.map(r=>`<p><span>${r[0]}</span><b>${r[1]?mk(r[1],1)+' м':''}</b></p>`).join('')}</div>`).join('')}</div></details>`}
