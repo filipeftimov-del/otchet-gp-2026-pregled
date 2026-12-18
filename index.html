@@ -24,8 +24,8 @@ h2{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 34px rgba(21,32,51,.09);display:grid;grid-template-columns:42% 1fr;min-height:230px}
 .card .th{position:relative;background:#dfe5ea;overflow:hidden;display:block}
-.card .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:scale .6s}
-.card:hover .th img{scale:1.05}
+.card .th svg{position:absolute;inset:0;width:100%;height:100%;transition:scale .6s}
+.card:hover .th svg{scale:1.05}
 .card .tx{padding:24px 24px 22px;display:flex;flex-direction:column}
 .no{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--c)}
 .card h3{margin:6px 0 8px;font-size:21px;font-weight:900;line-height:1.15}
@@ -51,7 +51,7 @@ footer{padding:26px 0 40px;font-size:12.5px;color:var(--mute);font-weight:500}
 <header><div class="wrap">
   <img src="img/grb.png" alt="Грб на Општина Ѓорче Петров">
   <div>
-    <span class="badge">РАБОТНА ВЕРЗИЈА 4 · 18.12.2026 · ЗА ПРЕГЛЕД И ЗАБЕЛЕШКИ</span>
+    <span class="badge">ВЕРЗИЈА 5 · 18.12.2026 · ЗА КОНЕЧНА ПОТВРДА</span>
     <h1>Отчет 2026<br>Општина Ѓорче Петров</h1>
     <p>Сите материјали за отчетот на градоначалникот на едно место: веб-отчет, брошура за печат, презентација за видеобим и говор. Отворете го секој, погледнете и испратете забелешки.</p>
   </div>
@@ -62,7 +62,7 @@ footer{padding:26px 0 40px;font-size:12.5px;color:var(--mute);font-weight:500}
   <div class="grid">
 
     <article class="card" style="--c:#0081a6">
-      <a class="th" href="otchet.html" target="_blank" rel="noopener" aria-label="Отвори го веб-отчетот"><img src="thumbs/web.jpg" alt=""></a>
+      <a class="th" href="otchet.html" target="_blank" rel="noopener" aria-label="Отвори го веб-отчетот"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"><rect width="300" height="300" fill="var(--c)"/><g transform="translate(236 62)" fill="#fff" opacity=".13"><circle r="14"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(0)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(45)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(90)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(135)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(180)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(225)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(270)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(315)"/></g><g transform="translate(60 92)"><rect width="180" height="122" rx="12" fill="#fff"/><rect width="180" height="24" rx="12" fill="#16264f"/><rect y="12" width="180" height="12" fill="#16264f"/><circle cx="14" cy="12" r="3.5" fill="#e2231a"/><circle cx="26" cy="12" r="3.5" fill="#ffd200"/><circle cx="38" cy="12" r="3.5" fill="#2e9e48"/><rect x="16" y="76" width="18" height="30" rx="3" fill="#0081a6" opacity=".45"/><rect x="42" y="62" width="18" height="44" rx="3" fill="#0081a6" opacity=".65"/><rect x="68" y="50" width="18" height="56" rx="3" fill="#0081a6"/><rect x="94" y="38" width="18" height="68" rx="3" fill="#ffd200"/><rect x="124" y="40" width="42" height="7" rx="3.5" fill="#16264f"/><rect x="124" y="54" width="34" height="5" rx="2.5" fill="#c9d2de"/><rect x="124" y="64" width="40" height="5" rx="2.5" fill="#c9d2de"/><rect x="124" y="74" width="28" height="5" rx="2.5" fill="#c9d2de"/></g><path d="M214 196 l0 44 l11 -10 l8 18 l8 -4 l-8 -17 l15 -1 z" fill="#ffd200" stroke="#16264f" stroke-width="3" stroke-linejoin="round"/></svg></a>
       <div class="tx">
         <span class="no">1 · ВЕБ-ОТЧЕТ</span>
         <h3>Анимиран отчет за граѓаните</h3>
@@ -73,18 +73,18 @@ footer{padding:26px 0 40px;font-size:12.5px;color:var(--mute);font-weight:500}
     </article>
 
     <article class="card" style="--c:#e2231a">
-      <a class="th" href="Otchet-GP-2026-pechat-urnek.pdf" target="_blank" rel="noopener" aria-label="Отвори ја брошурата"><img src="thumbs/pechat.jpg" alt=""></a>
+      <a class="th" href="Otchet-GP-2026-pechat-urnek.pdf" target="_blank" rel="noopener" aria-label="Отвори ја брошурата"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"><rect width="300" height="300" fill="var(--c)"/><g transform="translate(236 62)" fill="#fff" opacity=".13"><circle r="14"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(0)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(45)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(90)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(135)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(180)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(225)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(270)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(315)"/></g><g transform="translate(150 152)"><path d="M0 -62 C-28 -78 -62 -78 -92 -66 L-92 58 C-62 46 -28 46 0 62 Z" fill="#fff"/><path d="M0 -62 C28 -78 62 -78 92 -66 L92 58 C62 46 28 46 0 62 Z" fill="#fff" opacity=".9"/><path d="M0 -62 L0 62" stroke="#16264f" stroke-width="4"/><g fill="#e2231a" opacity=".85"><rect x="-78" y="-44" width="30" height="24" rx="3"/></g><g fill="#c9d2de"><rect x="-40" y="-44" width="26" height="5" rx="2.5"/><rect x="-40" y="-34" width="20" height="5" rx="2.5"/><rect x="-78" y="-10" width="64" height="5" rx="2.5"/><rect x="-78" y="2" width="56" height="5" rx="2.5"/><rect x="-78" y="14" width="62" height="5" rx="2.5"/><rect x="16" y="-44" width="62" height="5" rx="2.5"/><rect x="16" y="-32" width="54" height="5" rx="2.5"/><rect x="16" y="-20" width="60" height="5" rx="2.5"/></g><rect x="16" y="-4" width="62" height="34" rx="4" fill="#ffd200"/></g></svg></a>
       <div class="tx">
         <span class="no">2 · БРОШУРА ЗА ПЕЧАТ</span>
         <h3>Печатен отчет, 26 страни</h3>
         <p>Истата содржина во форматот на минатогодишната брошура (200 × 220 mm).</p>
-        <div class="btns"><a class="btn" href="Otchet-GP-2026-pechat-urnek.pdf" target="_blank" rel="noopener">Отвори PDF →</a><a class="btn sec" href="Otchet-GP-2026-pechat-urnek.pdf" download>Преземи</a></div>
-        <div class="meta">PDF · 23,6 MB</div>
+        <div class="btns"><a class="btn" href="Otchet-GP-2026-pechat-urnek.pdf" target="_blank" rel="noopener">Отвори PDF →</a><a class="btn sec" href="Otchet-GP-2026-za-pechatnica.pdf" download>PDF за печатница (со напуст)</a></div>
+        <div class="meta">PDF · 23,7 MB</div>
       </div>
     </article>
 
     <article class="card" style="--c:#7a3fb0">
-      <a class="th" href="prezentacija.html" target="_blank" rel="noopener" aria-label="Отвори ја презентацијата"><img src="thumbs/ppt.jpg" alt=""></a>
+      <a class="th" href="prezentacija.html" target="_blank" rel="noopener" aria-label="Отвори ја презентацијата"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"><rect width="300" height="300" fill="var(--c)"/><g transform="translate(236 62)" fill="#fff" opacity=".13"><circle r="14"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(0)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(45)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(90)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(135)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(180)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(225)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(270)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(315)"/></g><g transform="translate(52 78)"><rect x="-6" y="-6" width="208" height="12" rx="6" fill="#16264f"/><rect x="4" y="6" width="188" height="112" rx="6" fill="#fff"/><rect x="4" y="6" width="84" height="112" rx="6" fill="#16264f"/><rect x="14" y="44" width="34" height="7" rx="3.5" fill="#ffd200"/><rect x="14" y="60" width="62" height="8" rx="4" fill="#fff"/><rect x="14" y="76" width="50" height="5" rx="2.5" fill="#8fa3d6"/><rect x="14" y="87" width="56" height="5" rx="2.5" fill="#8fa3d6"/><path d="M88 118 L88 70 L120 40 L150 66 L192 30 L192 112 Q192 118 186 118 Z" fill="#c9d2de"/><circle cx="160" cy="34" r="11" fill="#ffd200"/><path d="M98 118 L98 148 M60 172 L98 148 L136 172" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></g></svg></a>
       <div class="tx">
         <span class="no">3 · ПРЕЗЕНТАЦИЈА ЗА ВИДЕОБИМ</span>
         <h3>27 слајда зад говорникот</h3>
@@ -95,7 +95,7 @@ footer{padding:26px 0 40px;font-size:12.5px;color:var(--mute);font-weight:500}
     </article>
 
     <article class="card" style="--c:#16264f">
-      <a class="th" href="Govor-Otchet-GP-2026.pdf" target="_blank" rel="noopener" aria-label="Отвори го говорот"><img src="thumbs/govor.jpg" alt=""></a>
+      <a class="th" href="Govor-Otchet-GP-2026.pdf" target="_blank" rel="noopener" aria-label="Отвори го говорот"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"><rect width="300" height="300" fill="var(--c)"/><g transform="translate(236 62)" fill="#fff" opacity=".13"><circle r="14"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(0)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(45)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(90)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(135)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(180)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(225)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(270)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(315)"/></g><g transform="translate(150 150)"><path d="M-58 -34 L58 -34 L44 86 L-44 86 Z" fill="#fff"/><rect x="-66" y="-46" width="132" height="16" rx="8" fill="#ffd200"/><g fill="#16264f" transform="translate(0 30) scale(.42)"><circle r="14"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(0)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(45)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(90)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(135)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(180)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(225)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(270)"/><polygon points="-5,-20 5,-20 0,-78" transform="rotate(315)"/></g><path d="M0 -46 L0 -78" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="-11" y="-112" width="22" height="38" rx="11" fill="#fff"/><path d="M-22 -92 a22 22 0 0 0 44 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-40 -112 a34 34 0 0 0 0 36 M40 -112 a34 34 0 0 1 0 36" stroke="#ffd200" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg></a>
       <div class="tx">
         <span class="no">4 · ГОВОР</span>
         <h3>Обраќање од околу 20 минути</h3>
@@ -127,8 +127,6 @@ footer{padding:26px 0 40px;font-size:12.5px;color:var(--mute);font-weight:500}
     <ol>
       <li>Осумте износи „вредност на извршени работи“ <span>— се наоѓаат во „Забелешки за отчет верзија 1“, на крајот од делот за инфраструктура (Дел 3, Дел 4, Дел 5 и пет износи без ознака). Не се вметнати додека не се знае на кои улици се однесуваат.</span></li>
       <li>Плоштад, пешачка патека и урбана опрема <span>— недостига локацијата на проектот.</span></li>
-      <li>MCR2030 <span>— кој е на втората фотографија (портретот)? Сега е без потпис.</span></li>
-      <li>Фотографии со мала резолуција <span>— OCR Орман, ракометарките, мјузиклот, летното кино и неколку улици се од Фејсбук; за печат требаат оригинали.</span></li>
     </ol>
   </section>
 </main>
