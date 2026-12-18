@@ -8,7 +8,7 @@
 <style>
 :root{--teal:#0081a6;--navy:#16264f;--red:#e2231a;--yellow:#ffd200;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Montserrat,"Segoe UI",Arial,sans-serif;color:#fff}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;display:grid;place-items:center;font-family:Montserrat,"Segoe UI",Arial,sans-serif;color:#fff}
 .s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s .9s;background:var(--navy);overflow:hidden}
 .s.on{opacity:1;visibility:visible;transition:opacity .9s var(--ease)}
 .s>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.04}
@@ -17,39 +17,52 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Monts
 .s::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,45,.94) 0%,rgba(10,20,45,.84) 40%,rgba(10,20,45,.25) 74%,transparent)}
 .s.sec::after{background:linear-gradient(0deg,color-mix(in srgb,var(--c) 92%,#000) 0%,color-mix(in srgb,var(--c) 70%,transparent) 55%,color-mix(in srgb,var(--c) 30%,transparent))}
 .s.plain::after{display:none}
-.tx{position:absolute;z-index:2;left:6vw;bottom:9vh;max-width:56vw}
-.sec .tx{left:6vw;right:6vw;max-width:none;bottom:12vh}
-.k{display:inline-block;font-size:1.5vw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--c,var(--teal));padding:.6vw 1.3vw;border-radius:.5vw;margin-bottom:1.6vw}
-h1{margin:0;font-size:4.6vw;font-weight:900;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
-.sec h1{font-size:6.6vw;text-transform:uppercase}
-.sec p{font-size:2.2vw;font-weight:600;margin:1.4vw 0 0;opacity:.95}
-ul{list-style:none;margin:2.2vw 0 0;padding:0}
-li{font-size:2.05vw;font-weight:600;line-height:1.3;padding:.75vw 0 .75vw 2.2vw;position:relative;border-top:1px solid rgba(255,255,255,.25)}
-li::before{content:"";position:absolute;left:0;top:1.45vw;width:.9vw;height:.9vw;border-radius:50%;background:var(--yellow)}
-.nums{display:flex;gap:3.4vw;margin-top:2.4vw;flex-wrap:wrap}
-.nums div b{display:block;font-size:6vw;font-weight:900;line-height:1;color:var(--yellow);letter-spacing:-.02em}
-.nums div span{display:block;font-size:1.45vw;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:.6vw;max-width:17vw;line-height:1.25}
+.tx{position:absolute;z-index:2;left:6cqw;bottom:9cqh;max-width:56cqw}
+.sec .tx{left:6cqw;right:6cqw;max-width:none;bottom:12cqh}
+.k{display:inline-block;font-size:1.5cqw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--c,var(--teal));padding:.6cqw 1.3cqw;border-radius:.5cqw;margin-bottom:1.6cqw}
+h1{margin:0;font-size:4.6cqw;font-weight:900;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+.sec h1{font-size:6.6cqw;text-transform:uppercase}
+.sec p{font-size:2.2cqw;font-weight:600;margin:1.4cqw 0 0;opacity:.95}
+ul{list-style:none;margin:2.2cqw 0 0;padding:0}
+li{font-size:2.05cqw;font-weight:600;line-height:1.3;padding:.75cqw 0 .75cqw 2.2cqw;position:relative;border-top:1px solid rgba(255,255,255,.25)}
+li::before{content:"";position:absolute;left:0;top:1.45cqw;width:.9cqw;height:.9cqw;border-radius:50%;background:var(--yellow)}
+.nums{display:flex;gap:3.4cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.nums div b{display:block;font-size:6cqw;font-weight:900;line-height:1;color:var(--yellow);letter-spacing:-.02em}
+.nums div span{display:block;font-size:1.45cqw;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:.6cqw;max-width:17cqw;line-height:1.25}
 .on .tx>*{animation:up .9s var(--ease) both}
 .on .tx>*:nth-child(2){animation-delay:.15s}.on .tx>*:nth-child(3){animation-delay:.3s}.on .tx>*:nth-child(4){animation-delay:.45s}
-@keyframes up{from{opacity:0;translate:0 2.4vw}}
-.grb{position:absolute;z-index:3;right:3vw;top:3vh;height:11vh;filter:drop-shadow(0 .4vw 1vw rgba(0,0,0,.4))}
-.rays{position:absolute;width:120vh;height:120vh;right:-25vh;top:50%;translate:0 -50%;opacity:.12;animation:spin 160s linear infinite}
+@keyframes up{from{opacity:0;translate:0 2.4cqw}}
+.grb{position:absolute;z-index:3;right:3cqw;top:3cqh;height:11cqh;filter:drop-shadow(0 .4cqw 1cqw rgba(0,0,0,.4))}
+.rays{position:absolute;width:120cqh;height:120cqh;right:-25cqh;top:50%;translate:0 -50%;opacity:.12;animation:spin 160s linear infinite}
 @keyframes spin{to{rotate:360deg}}
-.big .tx{left:6vw;right:6vw;max-width:none;top:50%;bottom:auto;translate:0 -50%}
-.big h1{font-size:5.2vw}
-.big .nums div b{font-size:8.4vw}.big .nums div span{font-size:1.7vw;max-width:24vw}
-.title h1{font-size:6.4vw;text-transform:uppercase;line-height:.96}
+.big .tx{left:6cqw;right:6cqw;max-width:none;top:50%;bottom:auto;translate:0 -50%}
+.big h1{font-size:5.2cqw}
+.big .nums div b{font-size:8.4cqw}.big .nums div span{font-size:1.7cqw;max-width:24cqw}
+.title h1{font-size:6.4cqw;text-transform:uppercase;line-height:.96}
 .title h1 i{font-style:normal;color:var(--yellow)}
-#bar{position:fixed;left:0;bottom:0;height:.6vh;background:linear-gradient(90deg,var(--red),var(--yellow));z-index:9;transition:width .6s var(--ease)}
-#no{position:fixed;right:1.6vw;bottom:1.8vh;z-index:9;font-size:1.1vw;font-weight:800;letter-spacing:.1em;opacity:.7}
-#help{position:fixed;left:50%;top:2vh;translate:-50% 0;z-index:9;font-size:1vw;font-weight:700;background:rgba(0,0,0,.55);padding:.5vw 1.2vw;border-radius:2vw;transition:opacity .8s;pointer-events:none}
+#bar{position:fixed;left:0;bottom:0;height:.6cqh;background:linear-gradient(90deg,var(--red),var(--yellow));z-index:9;transition:width .6s var(--ease)}
+#no{position:fixed;right:1.6cqw;bottom:1.8cqh;z-index:9;font-size:1.1cqw;font-weight:800;letter-spacing:.1em;opacity:.7}
+#help{position:fixed;left:50%;top:2cqh;translate:-50% 0;z-index:9;font-size:1cqw;font-weight:700;background:rgba(0,0,0,.55);padding:.5cqw 1.2cqw;border-radius:2cqw;transition:opacity .8s;pointer-events:none}
+
+/* сцена со сооднос 16:9 — се намалува и центрира во кој било прозорец; сите мерки се во однос на сцената */
+#deck{position:relative;width:min(100vw,177.778vh);height:min(56.25vw,100vh);container-type:size;overflow:hidden;background:#0d1834}
+/* обични слајдови: фотографијата е во десниот дел, текстот лево — лицата не се под текстот */
+.s:not(.sec):not(.title):not(.big)>img.bg{left:46%;width:54%}
+.s:not(.sec):not(.title):not(.big){background:#0d1834}
+.s:not(.sec):not(.title):not(.big)::after{background:linear-gradient(90deg,#0d1834 0%,#0d1834 46%,rgba(13,24,52,.84) 50%,rgba(13,24,52,0) 62%)}
+.s:not(.sec):not(.title):not(.big) .tx{max-width:46cqw}
+.s:not(.sec):not(.title):not(.big) h1{font-size:3.9cqw}
+.s:not(.sec):not(.title):not(.big) li{font-size:1.8cqw}
+.s:not(.sec):not(.title):not(.big) .nums{gap:2.4cqw}
+.s:not(.sec):not(.title):not(.big) .nums div b{font-size:4.6cqw}
+.s:not(.sec):not(.title):not(.big) .nums div span{max-width:13cqw;font-size:1.25cqw}
+.s>img.bg{scale:1!important;animation:none!important}
+#bar,#no,#help{position:absolute}
 </style>
 </head>
 <body>
 <script src="fokus.js"></script>
-<div id="deck"></div>
-<div id="bar"></div><div id="no"></div>
-<div id="help">→ / клик: следен · ← претходен · F: цел екран</div>
+<div id="deck"><div id="bar"></div><div id="no"></div><div id="help">→ / клик: следен · ← претходен · F: цел екран</div></div>
 <script>
 const rays=`<svg class="rays" viewBox="-100 -100 200 200"><g fill="#ffd200"><circle r="17"/>${Array.from({length:8},(_,i)=>`<polygon points="-7,-24 7,-24 0,-98" transform="rotate(${i*45})"/>`).join('')}</g></svg>`;
 const E='#1f6fb2',G='#2e9e48',R='#e2231a',P='#7a3fb0',T='#0081a6';
@@ -60,7 +73,7 @@ const S=[
  {t:'big',c:T,k:'Годината во бројки',h:'Парите на граѓаните се враќаат кај граѓаните',n:[['1,45 млрд.','денари буџет за 2026 — најголем досега'],['195,5 мил.','денари капитални инвестиции — највисоко од 2012'],['90,8%','активна транспарентност']]},
 
  {t:'sec',img:'pindzur',c:E,h:'Училишта',p:'Настава во една смена за секое дете'},
- {img:'berovski_dogradba2',c:E,k:'Три доградби во еден месец',h:'22 нови училници',l:['ООУ „Страшо Пинџур“ — 6 училници','ООУ „Јоаким Крчоски“, Волково — 8 училници','ООУ „Беровски“, Хром — 8 училници']},
+ {img:'berovski_dogradba',c:E,k:'Три доградби во еден месец',h:'22 нови училници',l:['ООУ „Страшо Пинџур“ — 6 училници','ООУ „Јоаким Крчоски“, Волково — 8 училници','ООУ „Беровски“, Хром — 8 училници']},
  {img:'deksion',c:E,k:'Во изградба',h:'Нова детска градинка во Дексион',n:[['924 м²','приземје и кат'],['120','деца']]},
  {img:'detelinka_zanimalni',c:E,k:'По 40 години',h:'Нов лик за „Детелинка“',l:['3 целосно реконструирани занимални','900 м² нова енергетски ефикасна фасада']},
  {img:'kompjuteri',c:E,k:'Подобри услови',h:'Компјутер за секој ученик',l:['Нови кабинети во „Мирче Ацев“ и „Страшо Пинџур“','Обновени тоалети и греење во ООУ „Ѓорче Петров“','Решенија на неопределено за наставниците']},
@@ -68,36 +81,36 @@ const S=[
 
  {t:'sec',img:'solar_vozduh',c:G,h:'Зелена општина',p:'Чиста енергија, чист воздух, чисти маала'},
  {img:'solar',c:G,k:'Прва во Македонија',h:'Соларна централа на 7 училишта',n:[['2,1 MW','чиста енергија'],['18%','од приходот за општината'],['0','денари од буџетот']]},
- {img:'greenje',c:G,k:'Чист воздух за нашите деца',h:'98% помалку загадување од греењето',l:['Топлински пумпи наместо нафта во „Беровски“','Следуваат сите училишта и дел од градинките']},
+ {img:'greenje',c:G,k:'Чист воздух за нашите деца',h:'98% помалку загадување',l:['Топлински пумпи наместо нафта во „Беровски“','Следуваат сите училишта и дел од градинките']},
  {img:'fv80',c:G,k:'Со личен пример',h:'Општинската зграда на сонце',n:[['80 kW','со батерии'],['70%','помала сметка за струја']]},
- {img:'mulcer',c:G,k:'Чиста и уредена општина',h:'Грижа за секое маало',l:['Нова механизација за зеленилото','1.900 м канал во Стопански Двор','Селекција на отпад — пилот во 60 домаќинства','Нов парк во Волково, креиран со жителите']},
+ {img:'ddd',c:G,k:'Чиста и уредена општина',h:'Грижа за секое маало',l:['Нова механизација за зеленилото','1.900 м канал во Стопански Двор','Селекција на отпад — пилот во 60 домаќинства','Нов парк во Волково, креиран со жителите']},
 
- {img:'japonija',c:'#bc002d',k:'Јапонија · програма на JICA',h:'Од Јапонија со план за почист воздух',l:['Акциски план за Општина Ѓорче Петров','Локална мрежа за следење на квалитетот на воздухот','Податоци достапни за сите граѓани','Едукација на најмладите']},
+ {img:'japonija',c:'#bc002d',k:'Јапонија · програма на JICA',h:'Од Јапонија со план за почист воздух',l:['Акциски план за Општина Ѓорче Петров','Локална мрежа за следење на воздухот','Податоци достапни за сите граѓани','Едукација на најмладите']},
  {t:'sec',img:'ul101',c:R,h:'Урбанизам и инфраструктура',p:'Нема заборавени улици. Нема заборавени населби.'},
  {img:'voin',c:R,k:'Хром · по повеќе од 30 години',h:'Нова „Воин Драшкоци“',n:[['7.200 м²','нов коловоз'],['3.100 м²','тротоари'],['950 м','атмосферска канализација']]},
  {img:'ul33',c:R,k:'Волково',h:'Улица по улица',l:['Канализација по 50 години — улици 37 и 31','Асфалтирана улица 33 со краците','800 м нова врска со Кисела Јабука']},
  {img:'novoselo',c:R,k:'Ново Село · Кисела Јабука · селата',h:'Крај на калта',l:['2 км нов асфалт во Ново Село','Реконструкција на улица 44','Нови патишта во Кучково, Никиштани и Орман']},
- {img:'pateka',c:R,k:'Партнерски со Град Скопје',h:'Заедно за Ѓорче',l:['„Волковска“ — над 1.000 м нов коловоз','Реконструкција на улица 60','Нова пешачка патека долж ул. „Ѓорче Петров“']},
+ {img:'skopje_rakuvanje',c:R,k:'Партнерски со Град Скопје',h:'Заедно за Ѓорче',l:['„Волковска“ — над 1.000 м нов коловоз','Реконструкција на улица 60','Нова пешачка патека долж ул. „Ѓорче Петров“']},
  {img:'dom',c:R,k:'За младите семејства',h:'„Ѓорче Петров — твој дом“',n:[['100%','ослободување од комуналии за прв дом']]},
 
- {t:'sec',img:'kalistenika',c:P,h:'Спорт и млади',p:'Спортска зона во секоја населба'},
+ {t:'sec',img:'kalistenika2',c:P,h:'Спорт и млади',p:'Спортска зона во секоја населба'},
  {img:'tribina',c:P,k:'Нова спортска инфраструктура',h:'Простор за спорт — за сите',l:['3 нови фитнес зони на отворено','Нова трибина во „Страшо Пинџур“','Еко игралиште и маси за текбол']},
- {img:'zrk',c:P,k:'Општина на шампиони',h:'Го носат името на Ѓорче',l:['ЖРК Ѓорче Петров','ООУ „Мирче Ацев“ — државни шампиони во футсал','„Астра“ — државни првенки во ракомет']},
- {img:'mladinski',c:P,k:'Гласот на младите',h:'Прв Локален младински совет',l:['10.000 денари за првата возачка дозвола','Летно кино, мјузикли, фестивали — бесплатно','Прва полуматурска парада']},
+ {img:'gege',c:P,k:'Општина на шампиони',h:'Го носат името на Ѓорче',l:['ЖРК Ѓорче Петров','ООУ „Мирче Ацев“ — државни шампиони во футсал','„Астра“ — државни првенки во ракомет']},
+ {img:'mladi_sala',c:P,k:'Гласот на младите',h:'Прв Локален младински совет',l:['10.000 денари за првата возачка дозвола','Летно кино, мјузикли, фестивали — бесплатно','Прва полуматурска парада']},
 
  {t:'big',c:T,k:'Програма 2025–2029',h:'141 проект. Четири години.<br>Првата е зад нас.'},
- {t:'title',img:'mjuzikl',h:'Заедно почнавме.<br><i>Заедно продолжуваме.</i>',p:'Општина Ѓорче Петров · Нашето место, нашата иднина'},
+ {t:'title',img:'panicar2',h:'Заедно почнавме.<br><i>Заедно продолжуваме.</i>',p:'Општина Ѓорче Петров · Нашето место, нашата иднина'},
 ];
 const deck=document.getElementById('deck');
 S.forEach((s,i)=>{
   const nums=s.n?`<div class="nums">${s.n.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`:'';
   const list=s.l?`<ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
-  deck.insertAdjacentHTML('beforeend',`<section class="s ${s.t||''} ${s.t==='big'?'plain':''}" style="--c:${s.c||T}">${s.img?`<img class="bg" src="foto/${s.img}.jpg" style="object-position:${((window.FOKUS||{})[s.img]||[50,40]).join('% ')}%" alt="">`:''}${s.t==='big'||s.t==='title'?rays:''}<img class="grb" src="img/grb.png" alt=""><div class="tx">${s.k?`<span class="k">${s.k}</span>`:''}<h1>${s.h}</h1>${s.p?`<p style="font-size:${s.t==='title'?1.8:2.2}vw;font-weight:600;margin:1.6vw 0 0">${s.p}</p>`:''}${nums}${list}</div></section>`);
+  deck.insertAdjacentHTML('beforeend',`<section class="s ${s.t||''} ${s.t==='big'?'plain':''}" style="--c:${s.c||T}">${s.img?`<img class="bg" src="foto/${s.img}.jpg" style="object-position:${((window.FOKUS||{})[s.img]||[50,40]).join('% ')}%" alt="">`:''}${s.t==='big'||s.t==='title'?rays:''}<img class="grb" src="img/grb.png" alt=""><div class="tx">${s.k?`<span class="k">${s.k}</span>`:''}<h1>${s.h}</h1>${s.p?`<p style="font-size:${s.t==='title'?1.8:2.2}cqw;font-weight:600;margin:1.6cqw 0 0">${s.p}</p>`:''}${nums}${list}</div></section>`);
 });
 const els=[...document.querySelectorAll('.s')];let cur=0;
 const go=n=>{cur=Math.max(0,Math.min(els.length-1,n));els.forEach((e,i)=>e.classList.toggle('on',i===cur));document.getElementById('bar').style.width=((cur+1)/els.length*100)+'%';document.getElementById('no').textContent=`${cur+1} / ${els.length}`;history.replaceState(0,'','#'+(cur+1))};
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))go(cur+1);else if(['ArrowLeft','PageUp','Backspace'].includes(e.key))go(cur-1);else if(e.key==='Home')go(0);else if(e.key==='End')go(els.length-1);else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
-addEventListener('click',e=>go(cur+(e.clientX<innerWidth*.25?-1:1)));
+addEventListener('click',e=>go(cur+(e.clientX<innerWidth*.3?-1:1)));
 go((+location.hash.slice(1)||1)-1);
 setTimeout(()=>document.getElementById('help').style.opacity=0,6000);
 </script>
